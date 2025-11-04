@@ -11,13 +11,17 @@
 <body>
   <div class="quiz-container">
     <div id="difficulty-selection">
-      <h1>ポケモンクイズ　　難易度を選んでね</h1>
-      <h2 class="quiz-subtitle">『ブラック・ホワイト』イッシュ地方 編</h2>
+      <h1>ポケモン</h1>
+      <h2 class="quiz-subtitle">クイズ</h2>
+      
+      <p class="quiz-description">『ブラック・ホワイト』イッシュ地方 編</p>
+      
       <button id="easy-btn">かんたん</button>
       <button id="hard-btn">むずかしい</button>
     </div>
-
+    
     <div id="quiz-screen" style="display: none;">
+      <button id="reset-button">最初に戻る</button>
       <p id="score-display">正解数: 0 / 0</p>
       <h1>Q1</h1>
       <p id="question">クイズの質問がここに表示されます。</p>
@@ -27,8 +31,6 @@
         
         <button id="show-text-hint-btn" class="hint-btn">ヒントを見る</button>
       </div>
-      
-      <button id="reset-button">最初に戻る</button>
       
       <p id="result-message" style="margin-top: 20px; font-weight: bold; font-size: 1.2em;"></p>
 
