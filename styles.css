@@ -1,6 +1,6 @@
 body {
   font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif; 
-  background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%); 
+  background: linear-gradient(135deg, #fce4ec 0%); 
   margin: 0;
   padding: 0;
   display: flex;
@@ -20,10 +20,10 @@ body {
   border: 2px solid #ffccbc; 
 }
 
-/* ホーム画面のH1（ポケモン）をロゴ風に特化 */
-#difficulty-selection h1 {
+
+h1 {
   font-size: 3.5em; 
-  color: #ff8a65; 
+  color: #f6a086; 
   margin: 0; 
   padding: 0;
   line-height: 1;
@@ -32,48 +32,30 @@ body {
   letter-spacing: 2px; 
 }
 
-/* クイズ画面内のh1のスタイル（Q1, Q2... および 結果発表！） */
-#quiz-screen h1 {
-  /* ロゴデザイン用の大きなサイズ設定を上書き */
-  font-size: 2.2em; 
-  color: #ff8a65; 
-  margin-bottom: 20px; 
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); 
-  letter-spacing: normal;
-}
-
-/* ホーム画面のサブタイトル（クイズ） */
 .quiz-subtitle {
   font-size: 2.0em; 
   color: #64b5f6; 
-  margin-top: -10px; 
+  margin-top: 0.5px; 
   margin-bottom: 5px; 
   font-weight: bold;
   letter-spacing: 5px;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
   padding: 0;
-  border-bottom: none;
+  border-bottom: none; 
 }
 
-/* 時代の説明文 */
 .quiz-description {
-    font-size: 0.95em;
-    color: #4db6ac; 
+    font-size: 1.0em;
+    color: #eca6a6; 
     font-weight: bold;
-    margin-top: 15px;
-    margin-bottom: 25px;
-    padding: 5px 10px;
-    background-color: #e0f7fa; 
-    border-radius: 10px;
-    border: 1px solid #b2ebf2;
 }
+/* ------------------------------------- */
 
 p {
   font-size: 1.1em;
   line-height: 1.5;
 }
 
-/* 共通ボタンのスタイル (難易度選択ボタン、リトライボタン) */
 button {
   background-color: #ffab91; 
   color: white;
@@ -101,7 +83,7 @@ button:disabled {
   transform: none;
 }
 
-/* 選択肢ボタンのスタイル */
+
 #choices button {
   background-color: #c5e1a5; 
   color: #4a4a4a; 
@@ -118,8 +100,7 @@ button:disabled {
   color: white; 
 }
 
-/* --- 回答後の視覚フィードバック --- */
-/* 正解の選択肢 */
+
 #choices button.correct-choice {
   background-color: #81c784 !important; 
   color: white;
@@ -127,17 +108,13 @@ button:disabled {
   box-shadow: 0 3px 8px rgba(0, 180, 0, 0.2);
 }
 
-/* 不正解の選択肢 */
 #choices button.incorrect-choice {
   background-color: #ef9a9a !important; 
   color: white;
   border-color: #e57373 !important;
   box-shadow: 0 3px 8px rgba(180, 0, 0, 0.2);
 }
-/* --------------------------------- */
 
-
-/* 難易度選択ボタンのスタイルを上書き */
 #difficulty-selection button {
   margin-top: 20px;
   background-color: #ffcc80; 
@@ -150,7 +127,7 @@ button:disabled {
   color: white; 
 }
 
-/* ヒントボタンのスタイル */
+
 #hint-area #show-text-hint-btn { 
   width: 100%; 
   margin: 15px 0 10px 0; 
@@ -210,7 +187,14 @@ button:disabled {
   margin-bottom: 20px;
 }
 
-/* ★修正・追加: 結果画面でのスコア表示を大きくするスタイル★ */
+#result-message {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.3em; 
+  color: #ff7043; 
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
 #quiz-screen #question:last-child {
   font-size: 1.5em;
   font-weight: bold;
