@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポケモン クイズ App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="quiz-container">
+    <div id="difficulty-selection">
+      <h1>ポケモンクイズ　　難易度を選んでね</h1>
+      <h2 class="quiz-subtitle">『ブラック・ホワイト』イッシュ地方 編</h2>
+      <button id="easy-btn">かんたん</button>
+      <button id="hard-btn">むずかしい</button>
+    </div>
+
+    <div id="quiz-screen" style="display: none;">
+      <p id="score-display">正解数: 0 / 0</p>
+      <h1>Q1</h1>
+      <p id="question">クイズの質問がここに表示されます。</p>
+      
+      <div id="hint-area" style="margin-top: 15px;">
+        <p id="text-hint-display" style="display: none; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; background-color: #ffe0b2; color: #333; text-align: left;"></p>
+        
+        <button id="show-text-hint-btn" class="hint-btn">ヒントを見る</button>
+      </div>
+      
+      <button id="reset-button">最初に戻る</button>
+      
+      <p id="result-message" style="margin-top: 20px; font-weight: bold; font-size: 1.2em;"></p>
+
+      <div id="choices">
+        </div>
+    </div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+
+</html>

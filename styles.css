@@ -1,0 +1,190 @@
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif; 
+  background: linear-gradient(135deg, #fce4ec); 
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #4a4a4a; 
+}
+
+.quiz-container {
+  background-color: #ffffff; 
+  padding: 30px; 
+  border-radius: 25px; 
+  width: 320px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+  text-align: center;
+  border: 2px solid #ffccbc; 
+}
+
+h1 {
+  font-size: 2.2em; 
+  color: #ff8a65; 
+  margin-bottom: 10px; /* サブタイトルとの間隔を空けるため調整 */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); 
+}
+
+/* ★追加: サブタイトルのスタイル★ */
+.quiz-subtitle {
+  font-size: 1.0em; 
+  color: #64b5f6; /* スコア表示と同じ明るい青 */
+  margin-top: 0;
+  margin-bottom: 25px; /* ボタンとの間隔 */
+  font-weight: bold;
+  padding-bottom: 5px;
+  border-bottom: 2px dashed #bbdefb; /* 点線で区切る */
+}
+/* ------------------------------------- */
+
+p {
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+/* 共通ボタンのスタイル (難易度選択ボタン、リトライボタン) */
+button {
+  background-color: #ffab91; 
+  color: white;
+  padding: 12px 20px; 
+  border: none;
+  border-radius: 20px; 
+  cursor: pointer;
+  width: 100%;
+  font-size: 18px; 
+  margin-top: 15px;
+  transition: all 0.3s ease; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+button:hover:not(:disabled) {
+  background-color: #ff7043; 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); 
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* 選択肢ボタンのスタイル */
+#choices button {
+  background-color: #c5e1a5; 
+  color: #4a4a4a; 
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border: 1px solid #aed581; 
+  border-radius: 15px; 
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+#choices button:hover:not(:disabled) {
+  background-color: #9ccc65; 
+  color: white; 
+}
+
+/* --- 回答後の視覚フィードバック --- */
+/* 正解の選択肢 */
+#choices button.correct-choice {
+  background-color: #81c784 !important; 
+  color: white;
+  border-color: #66bb6a !important;
+  box-shadow: 0 3px 8px rgba(0, 180, 0, 0.2);
+}
+
+/* 不正解の選択肢 */
+#choices button.incorrect-choice {
+  background-color: #ef9a9a !important; 
+  color: white;
+  border-color: #e57373 !important;
+  box-shadow: 0 3px 8px rgba(180, 0, 0, 0.2);
+}
+/* --------------------------------- */
+
+
+/* 難易度選択ボタンのスタイルを上書き */
+#difficulty-selection button {
+  margin-top: 20px;
+  background-color: #ffcc80; 
+  color: #4a4a4a; 
+  border: 1px solid #ffb74d;
+}
+
+#difficulty-selection button:hover:not(:disabled) {
+  background-color: #ffb74d; 
+  color: white; 
+}
+
+/* ヒントボタンのスタイル */
+#hint-area #show-text-hint-btn { 
+  width: 100%; 
+  margin: 15px 0 10px 0; 
+  font-size: 16px; 
+  padding: 10px;
+  background-color: #80cbc4; 
+  border: 1px solid #4db6ac;
+  color: white;
+  border-radius: 15px; 
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+#hint-area #show-text-hint-btn:hover:not(:disabled) {
+  background-color: #4db6ac; 
+}
+
+#hint-area #text-hint-display {
+  background-color: #fff9c4; 
+  border: 1px dashed #ffeb3b; 
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px; 
+  color: #6a6a6a; 
+  font-size: 0.95em;
+  text-align: left;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); 
+}
+
+
+/* リセットボタンの新しいスタイル */
+#reset-button {
+  background-color: #b3e5fc; 
+  color: #0277bd; 
+  border: 1px solid #4fc3f7;
+  padding: 10px; 
+  font-size: 16px;
+  margin-top: 10px; 
+}
+
+#reset-button:hover {
+  background-color: #81d4fa;
+  transform: translateY(-1px);
+}
+
+
+/* スコア表示 */
+#score-display {
+  font-size: 1.3em; 
+  color: #64b5f6; 
+  margin-bottom: 18px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+#question {
+  color: #6a6a6a; 
+  margin-bottom: 20px;
+}
+
+#result-message {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.3em; 
+  color: #ff7043; 
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
