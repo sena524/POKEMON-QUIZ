@@ -1,6 +1,7 @@
 body {
   font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif; 
-  background: linear-gradient(135deg, #fce4ec 0%); 
+  /* ★修正: グラデーションを正しく適用し、色が維持されるように調整★ */
+  background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%); 
   margin: 0;
   padding: 0;
   display: flex;
@@ -21,9 +22,10 @@ body {
 }
 
 
-h1 {
+/* ホーム画面のH1（ポケモン）のスタイル */
+#difficulty-selection h1 {
   font-size: 3.5em; 
-  color: #f6a086; 
+  color: #f6a086; /* ご提示の色を維持 */
   margin: 0; 
   padding: 0;
   line-height: 1;
@@ -32,10 +34,20 @@ h1 {
   letter-spacing: 2px; 
 }
 
+/* クイズ画面内のh1のスタイル（Q1, Q2... および 結果発表！） */
+#quiz-screen h1 {
+  font-size: 2.2em; 
+  color: #ff8a65; /* ホーム画面と区別するため以前の色を維持 */
+  margin-bottom: 20px; 
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); 
+  letter-spacing: normal;
+}
+
+
 .quiz-subtitle {
   font-size: 2.0em; 
   color: #64b5f6; 
-  margin-top: 0.5px; 
+  margin-top: -10px; /* 調整 */
   margin-bottom: 5px; 
   font-weight: bold;
   letter-spacing: 5px;
@@ -45,17 +57,23 @@ h1 {
 }
 
 .quiz-description {
-    font-size: 1.0em;
-    color: #eca6a6; 
+    font-size: 0.95em;
+    color: #4db6ac; 
     font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    padding: 5px 10px;
+    background-color: #e0f7fa; 
+    border-radius: 10px;
+    border: 1px solid #b2ebf2;
 }
-/* ------------------------------------- */
 
 p {
   font-size: 1.1em;
   line-height: 1.5;
 }
 
+/* 共通ボタンのスタイル */
 button {
   background-color: #ffab91; 
   color: white;
@@ -127,6 +145,22 @@ button:disabled {
   color: white; 
 }
 
+/* ★鳴き声ボタンのスタイルを復元★ */
+#play-cry-btn {
+    background-color: #4db6ac; 
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    width: 100%;
+}
+#play-cry-btn:hover:not(:disabled) {
+    background-color: #26a69a;
+    transform: translateY(-2px);
+}
+/* -------------------------------------- */
+
 
 #hint-area #show-text-hint-btn { 
   width: 100%; 
@@ -195,18 +229,39 @@ button:disabled {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-#quiz-screen #question:last-child {
-  font-size: 1.5em;
-  font-weight: bold;
-  color: #0277bd;
-  padding: 15px 0;
+/* ★画像コンテナと画像自体のスタイルを復元★ */
+#pokemon-image-container {
+    height: 150px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0 20px 0;
+    background-color: #f7f7f7; 
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+#pokemon-image {
+    max-width: 120px; 
+    max-height: 120px;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: pixelated;
+    transition: opacity 0.3s, filter 0.5s ease-out; 
+}
+
+/* ★クラシックな黒シルエットヒントを復元★ */
+#pokemon-image.silhouette-hint {
+    filter: brightness(0) contrast(0); /* 真っ黒なシルエットを作成 */
+    opacity: 1; 
 }
 
 
-#result-message {
-  margin-top: 20px;
+/* ★結果画面でのスコア表示を3.5emに拡大 (ご要望対応済み)★ */
+.final-score {
+  font-size: 3.5em !important; 
   font-weight: bold;
-  font-size: 1.3em; 
-  color: #ff7043; 
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #ff7043 !important; 
+  padding: 20px 0;
+  line-height: 1.1;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
 }
